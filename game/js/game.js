@@ -29,26 +29,10 @@
   cv.addEventListener('mousedown', () => { mouse.down = true; sync(); });
   window.addEventListener('mouseup', () => { mouse.down = false; sync(); });
   function overlay(title, sub, color) {
-    RENDER.draw({ s: null }, 0);
-    const ctx = cv.getContext('2d');
-    ctx.fillStyle = 'rgba(10,8,4,0.78)'; ctx.fillRect(0, 0, 480, 640);
-    FX.panel(ctx, 60, 250, 360, 140, { radius: 16, fill: 'rgba(20,14,8,0.92)', border: color });
-    FX.text(ctx, title, 240, 292, 24, color, { bold: true, stroke: true });
-    FX.text(ctx, sub, 240, 322, 12, '#ffcc80');
-    FX.text(ctx, 'ENTER', 240, 352, 14, '#ffd54f', { bold: true });
+    RENDER.overlay(title, sub, color);
   }
   function title() {
-    RENDER.draw({ s: null }, 0);
-    const ctx = cv.getContext('2d');
-    ctx.fillStyle = 'rgba(10,8,4,0.8)'; ctx.fillRect(0, 0, 480, 640);
-    FX.panel(ctx, 40, 96, 400, 380, { radius: 20, fill: 'rgba(24,16,10,0.9)', border: 'rgba(255,150,80,0.5)' });
-    FX.text(ctx, 'DUST MOON MARSHAL', 240, 158, 30, '#ff8a50', { bold: true, stroke: true });
-    FX.text(ctx, '— keep the peace on a lawless moon —', 240, 188, 11, '#d7a86e');
-    FX.text(ctx, 'WASD move · mouse aim · SPACE/click fire', 240, 262, 11, '#eceff1');
-    FX.text(ctx, 'Q switch weapon: sidearm / rifle / blaster', 240, 284, 11, '#eceff1');
-    FX.text(ctx, '3 chapters — survive the Ward', 240, 306, 11, '#eceff1');
-    FX.text(ctx, 'raiders · robots · scouts · the Warlord', 240, 336, 10, '#9ab0c0');
-    FX.text(ctx, 'PRESS ENTER', 240, 424, 15, '#ffd54f', { bold: true });
+    RENDER.title();
   }
   let last = performance.now();
   function frame(now) {
