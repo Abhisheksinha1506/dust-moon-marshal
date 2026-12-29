@@ -8,6 +8,9 @@ Sci-fi western shooter in three chapters with three weapons and a final showdown
 
 **Play it:** https://dust-moon-marshal.vercel.app
 
+
+![dust-moon-marshal Architecture](docs/architecture.svg)
+
 ## Features
 
 - **Wave-based combat** — escalating enemy waves per chapter with a
